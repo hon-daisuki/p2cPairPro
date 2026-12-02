@@ -23,7 +23,7 @@ public class SubmissionStatusService {
     private static final int PERMANENT_ABSENT_NUMBER = 18;
     private static final Logger logger = LoggerFactory.getLogger(SubmissionStatusService.class);
     private static final List<String> TASKS = List.of(
-        "リアぺ", "free（午前中）", "Lesson07_01", "Lesson07_02", "Lesson07_03"
+        "pair10", "リアぺ"
     );
     private final Map<Integer, Integer> submissionSteps = new HashMap<>();
     private final Set<Integer> absentNumbers = new HashSet<>();
