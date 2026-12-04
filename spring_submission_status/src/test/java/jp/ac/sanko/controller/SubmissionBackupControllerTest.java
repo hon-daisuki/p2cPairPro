@@ -46,12 +46,12 @@ class SubmissionBackupControllerTest {
         var file = new MockMultipartFile("backup", "saved.json", "application/json", saved);
         mvc.perform(multipart("/admin/restore").file(file).sessionAttr("attendanceNo", 1))
             .andExpect(status().is3xxRedirection()).andExpect(flash().attributeExists("error"));
-        assertEquals("リアぺ", service.allStatuses().get(1).currentTask());
+        assertEquals("先生の確認", service.allStatuses().get(1).currentTask());
         mvc.perform(get("/admin/backup").sessionAttr("attendanceNo", 99))
             .andExpect(status().isOk()).andExpect(header().string("Cache-Control", "no-store"))
             .andExpect(header().string("Content-Disposition", org.hamcrest.Matchers.startsWith("attachment;")));
         mvc.perform(multipart("/admin/restore").file(file).sessionAttr("attendanceNo", 99))
             .andExpect(status().is3xxRedirection()).andExpect(flash().attributeExists("message"));
-        assertEquals("pair10", service.allStatuses().get(1).currentTask());
+        assertEquals("実装", service.allStatuses().get(1).currentTask());
     }
 }
