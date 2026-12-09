@@ -58,7 +58,7 @@ class SubmissionBackupTest {
     void restoresAllSeatsIncludingProgressHiddenByAbsence() throws Exception {
         SubmissionStatusService source = service();
         for (int number = 1; number <= 40; number++) {
-            for (int step = 0; step < number % 5; step++) source.submit(number);
+            for (int step = 0; step < number % 4; step++) source.submit(number);
         }
         source.toggleAbsent(2);
         byte[] backup = source.exportBackup();
@@ -68,18 +68,18 @@ class SubmissionBackupTest {
         assertEquals(source.allStatuses(), target.allStatuses());
         assertFalse(target.canLogin(2));
         target.toggleAbsent(2);
-        assertEquals("portfolio08", target.allStatuses().get(2).currentTask());
+        assertEquals("リアぺ", target.allStatuses().get(2).currentTask());
     }
 
     @Test
-    void progressesThroughPortfolio08TasksAndBackWithoutChangingOtherSeats() {
+    void progressesThroughRevisionTasksAndBackWithoutChangingOtherSeats() {
         SubmissionStatusService service = service();
-        var tasks = java.util.List.of("実装", "先生の確認", "portfolio08", "リアぺ", "free！");
+        var tasks = java.util.List.of("修正対応", "追加対応", "リアぺ", "free！");
         for (int step = 0; step < tasks.size(); step++) {
             var seat = service.allStatuses().get(1);
             assertEquals(tasks.get(step), seat.currentTask());
             assertEquals(step == tasks.size() - 1 ? "stage-free" : "stage-" + step, seat.colorClass());
-            assertEquals("実装", service.allStatuses().get(2).currentTask());
+            assertEquals("修正対応", service.allStatuses().get(2).currentTask());
             service.submit(1);
         }
         assertEquals("free！", service.allStatuses().get(1).currentTask());
@@ -88,7 +88,7 @@ class SubmissionBackupTest {
             assertEquals(tasks.get(step), service.allStatuses().get(1).currentTask());
         }
         service.back(1);
-        assertEquals("実装", service.allStatuses().get(1).currentTask());
+        assertEquals("修正対応", service.allStatuses().get(1).currentTask());
     }
 
     @Test
