@@ -58,7 +58,7 @@ class SubmissionBackupTest {
     void restoresAllSeatsIncludingProgressHiddenByAbsence() throws Exception {
         SubmissionStatusService source = service();
         for (int number = 1; number <= 40; number++) {
-            for (int step = 0; step < number % 4; step++) source.submit(number);
+            for (int step = 0; step < number % 5; step++) source.submit(number);
         }
         source.toggleAbsent(2);
         byte[] backup = source.exportBackup();
@@ -68,13 +68,13 @@ class SubmissionBackupTest {
         assertEquals(source.allStatuses(), target.allStatuses());
         assertFalse(target.canLogin(2));
         target.toggleAbsent(2);
-        assertEquals("リアぺ", target.allStatuses().get(2).currentTask());
+        assertEquals("テスト消化", target.allStatuses().get(2).currentTask());
     }
 
     @Test
-    void progressesThroughScreenAndTestDocumentsAndBackWithoutChangingOtherSeats() {
+    void progressesThroughScreenAndTestExecutionAndBackWithoutChangingOtherSeats() {
         SubmissionStatusService service = service();
-        var tasks = java.util.List.of("画面設計書", "テスト仕様書", "リアぺ", "free！");
+        var tasks = java.util.List.of("画面設計書", "テスト作成", "テスト消化", "リアぺ", "free！");
         for (int step = 0; step < tasks.size(); step++) {
             var seat = service.allStatuses().get(1);
             assertEquals(tasks.get(step), seat.currentTask());
